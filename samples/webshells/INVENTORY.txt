@@ -67,7 +67,23 @@ IMAGE FILE (possible steganography):
     - Birth: 2026-03-11 10:35:54 UTC
     - Note: double extension trick (.css.php)
 
+SEO SPAM:
+13. blog/index.html (307,000+ bytes)
+    - Indonesian gambling/slot site landing page (SLOT777 GACOR)
+    - Parasitizes the compromised site's domain authority for SEO
+    - Canonical URL pointed to the legitimate domain
+    - Links to external gambling domains (sobatbsifest.com)
+    - Initially overlooked because wp core verify-checksums flagged it
+      alongside legitimate Google verification files
+
 PERSISTENCE:
 - .bashrc infected with base64-encoded gsocket launcher
 - gsocket binary at .config/init/apache2-inits (disguised as systemd-udevd)
 - gsocket key at .config/init/apache2-inits.dat
+
+DATABASE:
+- No injected code found in wp_options, wp_posts, or wp_comments
+- No rogue admin accounts created
+- wp-config.php and .htaccess were clean
+- User ID 1 (admin) had role stripped to a dead plugin role (ai1wmke_gdrive_admin)
+  with no actual WordPress capabilities

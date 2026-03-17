@@ -16,7 +16,7 @@ This case study demonstrates why proper server management matters — even when 
 
 A WordPress WooCommerce site on a Webnestify-managed server was found compromised with:
 
-- **12 webshells** planted across WordPress core directories
+- **12 webshells** planted across WordPress core directories + **1 SEO spam page**
 - **1 gsocket reverse shell** binary for persistent remote access
 - **1 infected .bashrc** with an obfuscated backdoor launcher + shell lock
 - **Telegram-based C2** for real-time attacker notifications
@@ -31,7 +31,8 @@ A WordPress WooCommerce site on a Webnestify-managed server was found compromise
 | **Hosting** | Managed by [Webnestify](https://webnestify.cloud), powered by [Enhance](https://enhance.com) |
 | **OS** | Ubuntu 24.04.4 LTS |
 | **Duration** | ~6 days undetected, resolved within 1 hour of report |
-| **Webshells** | 12 files across 5 distinct types |
+| **Webshells** | 12 files across 5 distinct types + 1 SEO spam page |
+| **Database** | Clean — no injected code in posts, options, or comments |
 | **Persistence** | gsocket binary + .bashrc autostart |
 | **C2 Channels** | Telegram bot, email, remote code eval |
 | **Privilege Escalation** | Attempted but failed (good isolation) |
@@ -57,6 +58,12 @@ Every webshell was named to mimic a legitimate WordPress core file with a subtle
 
 ### WordPress Admin Bypass
 Scripts that load `wp-load.php`, query all admin users, pick one at random, and set an auth cookie — instant admin access without knowing any password.
+
+### SEO Parasiting
+A 307KB gambling spam page (`blog/index.html`) planted to abuse the site's domain authority for Indonesian slot machine keywords. Initially easy to overlook because `wp core verify-checksums` flagged it alongside legitimate Google verification files.
+
+### Clean Database
+Full database audit found no injected code in `wp_options`, `wp_posts`, or `wp_comments`. No rogue admin accounts were created. The `.htaccess` and `wp-config.php` were also clean — the attackers stayed at the filesystem level.
 
 ### What Held — Managed Hosting Did Its Job
 

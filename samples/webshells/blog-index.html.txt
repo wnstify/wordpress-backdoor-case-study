@@ -1,0 +1,18 @@
+<!-- SEO SPAM PAGE - Indonesian gambling/slot site parasiting on the compromised domain -->
+<!-- Original location: /blog/index.html -->
+<!-- Title: SLOT777 GACOR : Link Depo Slot 5K Terbaru & Situs Server Thailand Online Maksimal -->
+<!-- Canonical URL pointed to: https://mudrakandsons.com/blog/ (abusing domain authority) -->
+<!-- External domains linked: sobatbsifest.com, alam.sobatbsifest.com, mungkinkah.sobatbsifest.com -->
+<!--
+  This was a static HTML page planted in /blog/index.html to parasitize
+  the legitimate site's SEO domain authority for Indonesian gambling keywords.
+
+  It was NOT detected by wp core verify-checksums initially because it was
+  flagged as "File should not exist" alongside legitimate Google verification
+  files, making it easy to overlook.
+
+  The full 307KB HTML file contained a complete gambling site landing page
+  with slot machine imagery, deposit links, and Thai server gambling content.
+
+  Content redacted for size - this note documents the finding.
+-->
