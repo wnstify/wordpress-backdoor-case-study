@@ -1,0 +1,73 @@
+Webshell Inventory
+==================
+All files planted March 11-12, 2026. Modify timestamps were spoofed.
+
+COMMAND EXECUTION SHELLS:
+1. wp-includes/pomo/po-mo.php (1,935 bytes)
+   - Simple proc_open command execution
+   - Birth: 2026-03-11 10:35:53 UTC
+
+2. wp-admin/includes/class-walker-category-checklis.php (59,451 bytes)
+   - Telegram-notifying shell + remote code eval
+   - Birth: 2026-03-11 10:35:54 UTC
+   - Note: typo of "checklist" -> "checklis"
+
+3. vir.php (47,306 bytes)
+   - Full webshell toolkit "JAWA JAWA VIP v8.0" by "berofc"
+   - File manager, command execution, privesc scanner, reverse shell generator
+   - Password: kamuoranghitamnomer1 / VIP:kaos
+   - Emails attacker on access: bomgranatbros@gmail.com, ressultku2612@gmail.com
+   - Birth: 2026-03-12 12:33:29 UTC
+
+WORDPRESS ADMIN BYPASS SCRIPTS:
+4. wp-liinks-opml.php (1,666 bytes)
+   - Loads wp-load.php, picks random admin, sets auth cookie
+   - Password: jawahamil1337
+   - Birth: 2026-03-11 10:36:13 UTC
+   - Note: typo of "links" -> "liinks"
+
+5. wp-widgets.php (1,666 bytes)
+   - Identical to wp-liinks-opml.php
+   - Birth: 2026-03-12 12:33:35 UTC
+
+6. wp-includes/widgets/class-wp-widget-link.php (1,935 bytes)
+   - More sophisticated admin bypass with dynamic session keys
+   - bcrypt password hash
+   - Birth: 2026-03-11 10:35:54 UTC
+
+TELEGRAM-NOTIFYING SHELLS WITH REMOTE CODE EVAL:
+7. wp-includes/IXR/class-IXR-clien.php (5,700 bytes)
+   - Telegram bot: 7672961096:AAFadp-XqIvcRWxDEKEgcQI2uRwOTAiJ2eg
+   - Chat ID: 8132392966
+   - Fetches and eval()s code from: https://dasarhitam.pages.dev/avs.txt
+   - Birth: 2026-03-11 10:35:52 UTC
+   - Note: typo of "client" -> "clien"
+
+8. wp-admin/updates.php (5,700 bytes)
+   - Same as class-IXR-clien.php
+   - Birth: 2026-03-11 10:35:52 UTC
+
+9. wp-admin/css/ppg.php (5,700 bytes)
+   - Same as class-IXR-clien.php
+   - Birth: 2026-03-11 10:33:38 UTC (earliest file - likely first planted)
+
+10. wp-includes/customize/class-wp-customize-site-bar-control.php (59,451 bytes)
+    - Same telegram shell + additional payload
+    - Birth: 2026-03-11 10:35:54 UTC
+
+DATABASE MANAGEMENT:
+11. wp-includes/fonts/class-wp-font-util.php (465,400+ bytes)
+    - Adminer 4.8.1 (full database management tool)
+    - Same telegram notification wrapper
+    - Birth: 2026-03-11 10:35:54 UTC
+
+IMAGE FILE (possible steganography):
+12. wp-includes/blocks/avatar/editorm.css.php (7,615 bytes)
+    - JPEG image data with .php extension
+    - Birth: 2026-03-11 10:35:54 UTC
+    - Note: double extension trick (.css.php)
+
+PERSISTENCE:
+- .bashrc infected with base64-encoded gsocket launcher
+- gsocket binary at .config/init/apache2-inits (disguised as systemd-udevd)
+- gsocket key at .config/init/apache2-inits.dat
